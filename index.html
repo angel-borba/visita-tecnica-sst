@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Visita Técnica - SST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Relatório de Visita Técnica - SST</h1>
+      <p>Levantamento de Riscos, Funções e Equipamentos</p>
+    </header>
+
+    <!-- DADOS DO TÉCNICO (SALVO AUTOMATICAMENTE) -->
+    <section class="card">
+      <h2>1. Dados do Técnico Responsável</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="nomeTecnico">Nome do Técnico *</label>
+          <input type="text" id="nomeTecnico" placeholder="Ex: João Silva">
+        </div>
+        <div class="form-group">
+          <label for="registroTecnico">Registro (MTE / CREA)</label>
+          <input type="text" id="registroTecnico" placeholder="Ex: MTE 0012345/RS">
+        </div>
+      </div>
+      <small class="aviso-salvo" id="statusSalvo">✓ Dados salvos automaticamente neste dispositivo.</small>
+    </section>
+
+    <!-- DADOS DA EMPRESA -->
+    <section class="card">
+      <h2>2. Dados da Empresa Visitada</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="nomeEmpresa">Razão Social / Nome Fantasia *</label>
+          <input type="text" id="nomeEmpresa" placeholder="Nome da empresa">
+        </div>
+        <div class="form-group">
+          <label for="dataVisita">Data da Visita *</label>
+          <input type="date" id="dataVisita">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="nomeAcompanhante">Nome de quem acompanhou a visita *</label>
+        <input type="text" id="nomeAcompanhante" placeholder="Nome e cargo do responsável">
+      </div>
+    </section>
+
+    <!-- LEVANTAMENTO POR FUNÇÃO -->
+    <section class="card">
+      <h2>3. Levantamento por Função</h2>
+      <div id="listaFuncoes"></div>
+      <button type="button" class="btn-secundario no-print" onclick="adicionarFuncao()">+ Adicionar Função</button>
+    </section>
+
+    <!-- ASSINATURA -->
+    <section class="card">
+      <h2>4. Assinatura do Responsável / Acompanhante</h2>
+      <p class="instrucao no-print">Assine no quadro abaixo utilizando o dedo ou o mouse:</p>
+      <div class="assinatura-box">
+        <canvas id="quadroAssinatura" width="500" height="160"></canvas>
+      </div>
+      <div class="assinatura-acoes no-print">
+        <button type="button" class="btn-limpar" onclick="limparAssinatura()">Limpar Assinatura</button>
+      </div>
+      <div class="linha-assinatura">
+        <span id="labelAssinatura">Responsável pela Empresa</span>
+      </div>
+    </section>
+
+    <!-- BOTÃO FINAL -->
+    <div class="acoes-finais no-print">
+      <button type="button" class="btn-principal" onclick="gerarRelatorio()">Gerar PDF / Imprimir Relatório</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
