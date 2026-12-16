@@ -1,13 +1,44 @@
+:root {
+  --bg-body: #f0f2f5;
+  --bg-card: #ffffff;
+  --bg-funcao: #f8fafc;
+  --bg-input: #ffffff;
+  --bg-veiculo: #eff6ff;
+  --text-main: #333333;
+  --text-title: #1e3a8a;
+  --text-sub: #0f172a;
+  --border-color: #cbd5e1;
+  --border-divider: #e5e7eb;
+  --header-bg: #1e3a8a;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+body.dark-mode {
+  --bg-body: #0f172a;
+  --bg-card: #1e293b;
+  --bg-funcao: #0f172a;
+  --bg-input: #334155;
+  --bg-veiculo: #172554;
+  --text-main: #f1f5f9;
+  --text-title: #60a5fa;
+  --text-sub: #e2e8f0;
+  --border-color: #475569;
+  --border-divider: #334155;
+  --header-bg: #1e293b;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
 * {
   box-sizing: border-box;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-  background-color: #f0f2f5;
-  color: #333;
+  background-color: var(--bg-body);
+  color: var(--text-main);
   margin: 0;
   padding: 15px;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .container {
@@ -16,12 +47,27 @@ body {
 }
 
 header {
-  text-align: center;
   margin-bottom: 20px;
-  background: #1e3a8a;
+  background: var(--header-bg);
   color: white;
   padding: 20px;
   border-radius: 8px;
+  border: 1px solid var(--border-divider);
+}
+
+.header-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .header-topo {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 header h1 {
@@ -35,19 +81,36 @@ header p {
   opacity: 0.9;
 }
 
+.btn-tema {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-tema:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
 .card {
-  background: white;
+  background: var(--bg-card);
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  box-shadow: var(--shadow);
   margin-bottom: 20px;
+  border: 1px solid var(--border-divider);
+  transition: background-color 0.3s;
 }
 
 h2 {
   margin-top: 0;
   font-size: 1.15rem;
-  color: #1e3a8a;
-  border-bottom: 2px solid #e5e7eb;
+  color: var(--text-title);
+  border-bottom: 2px solid var(--border-divider);
   padding-bottom: 8px;
 }
 
@@ -72,6 +135,7 @@ label {
   font-weight: 600;
   margin-bottom: 5px;
   font-size: 0.9rem;
+  color: var(--text-main);
 }
 
 input[type="text"],
@@ -79,9 +143,20 @@ input[type="date"],
 textarea {
   width: 100%;
   padding: 10px;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 1rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+body.dark-mode input[type="date"] {
+  color-scheme: dark;
 }
 
 textarea {
@@ -90,15 +165,15 @@ textarea {
 }
 
 .aviso-salvo {
-  color: #15803d;
+  color: #22c55e;
   font-weight: 500;
   display: block;
   margin-top: 5px;
 }
 
 .funcao-item {
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  background: var(--bg-funcao);
   padding: 15px;
   border-radius: 6px;
   margin-bottom: 15px;
@@ -115,7 +190,7 @@ textarea {
 .funcao-header h3 {
   margin: 0;
   font-size: 1rem;
-  color: #0f172a;
+  color: var(--text-sub);
 }
 
 .checkbox-group {
@@ -133,17 +208,17 @@ textarea {
 
 .campo-veiculo {
   display: none;
-  background: #eff6ff;
+  background: var(--bg-veiculo);
   padding: 10px;
   border-radius: 6px;
-  border-left: 4px solid #1e3a8a;
+  border-left: 4px solid var(--text-title);
   margin-top: 8px;
 }
 
 .assinatura-box {
-  border: 2px dashed #94a3b8;
+  border: 2px dashed var(--border-color);
   border-radius: 6px;
-  background: #fff;
+  background: #ffffff;
   display: flex;
   justify-content: center;
   touch-action: none;
@@ -163,7 +238,7 @@ canvas {
 
 .linha-assinatura {
   margin-top: 15px;
-  border-top: 1px solid #333;
+  border-top: 1px solid var(--text-main);
   max-width: 350px;
   margin-left: auto;
   margin-right: auto;
@@ -207,10 +282,22 @@ button {
   font-size: 0.8rem;
 }
 
-/* CONFIGURAÇÃO PARA IMPRESSÃO / PDF */
+/* CONFIGURAÇÃO PARA IMPRESSÃO / PDF (SEMPRE MODO CLARO NO PAPEL) */
 @media print {
-  body {
+  body, body.dark-mode {
+    --bg-body: #ffffff;
+    --bg-card: #ffffff;
+    --bg-funcao: #f8fafc;
+    --bg-input: #ffffff;
+    --bg-veiculo: #eff6ff;
+    --text-main: #333333;
+    --text-title: #1e3a8a;
+    --text-sub: #0f172a;
+    --border-color: #cbd5e1;
+    --border-divider: #e5e7eb;
+    --header-bg: #1e3a8a;
     background: white;
+    color: #333;
     padding: 0;
   }
   .no-print {
