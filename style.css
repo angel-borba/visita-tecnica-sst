@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f0f2f5;
+  color: #333;
+  margin: 0;
+  padding: 15px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+  background: #1e3a8a;
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+header h1 {
+  margin: 0 0 5px 0;
+  font-size: 1.5rem;
+}
+
+header p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  color: #1e3a8a;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 8px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+@media (max-width: 600px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.aviso-salvo {
+  color: #15803d;
+  font-weight: 500;
+  display: block;
+  margin-top: 5px;
+}
+
+.funcao-item {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.funcao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.funcao-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.checkbox-group input {
+  width: 18px;
+  height: 18px;
+}
+
+.campo-veiculo {
+  display: none;
+  background: #eff6ff;
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #1e3a8a;
+  margin-top: 8px;
+}
+
+.assinatura-box {
+  border: 2px dashed #94a3b8;
+  border-radius: 6px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  touch-action: none;
+}
+
+canvas {
+  width: 100%;
+  max-width: 500px;
+  height: 160px;
+  cursor: crosshair;
+}
+
+.assinatura-acoes {
+  margin-top: 8px;
+  text-align: right;
+}
+
+.linha-assinatura {
+  margin-top: 15px;
+  border-top: 1px solid #333;
+  max-width: 350px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  padding-top: 5px;
+  font-weight: 600;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 12px 18px;
+  font-size: 1rem;
+}
+
+.btn-principal {
+  background: #16a34a;
+  color: white;
+  width: 100%;
+  font-size: 1.1rem;
+}
+
+.btn-secundario {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-limpar {
+  background: #e2e8f0;
+  color: #334155;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-remover {
+  background: #dc2626;
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* CONFIGURAÇÃO PARA IMPRESSÃO / PDF */
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+  header {
+    background: #1e3a8a !important;
+    -webkit-print-color-adjust: exact;
+  }
+}
