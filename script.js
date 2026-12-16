@@ -162,3 +162,21 @@ function limparAssinatura() {
 function gerarRelatorio() {
   window.print();
 }
+// 5. ALTERNAR ENTRE MODO ESCURO E MODO CLARO
+const btnTema = document.getElementById('btnTema');
+
+function alternarTema() {
+  document.body.classList.toggle('dark-mode');
+  const modoEscuroAtivo = document.body.classList.contains('dark-mode');
+
+  btnTema.textContent = modoEscuroAtivo ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+  localStorage.setItem('sst_tema_escuro', modoEscuroAtivo ? 'true' : 'false');
+}
+
+// Mantém o tema escolhido salvo ao recarregar a página
+if (localStorage.getItem('sst_tema_escuro') === 'true') {
+  document.body.classList.add('dark-mode');
+  if (btnTema) {
+    btnTema.textContent = '☀️ Modo Claro';
+  }
+}
