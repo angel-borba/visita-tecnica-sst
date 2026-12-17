@@ -1,27 +1,28 @@
-# 📋 Nome do Projeto (Ex: Sistema de Visita Técnica SST)
+# 📋 Relatório de Visita Técnica - SST
 
-Breve descrição de 2 linhas sobre o que o sistema faz e qual problema real ele resolve.
+Aplicação web desenvolvida para agilizar o levantamento de riscos ocupacionais em campo, substituindo pranchetas e formulários em papel por um fluxo digital rápido, organizado e pronto para emissão de relatórios.
 
 🔗 **[Acesse o projeto online aqui](https://angel-borba.github.io/visita-tecnica-sst/)**
 
 ## 📸 Demonstração
 
-![Preview do Projeto](./caminho-da-sua-imagem-ou-gif.png)
-*(Dica: Você pode arrastar uma imagem direto para a caixa de texto do GitHub ao editar o README que ele gera o link automaticamente!)*
+<img width="886" height="937" alt="image" src="https://github.com/user-attachments/assets/13cce49a-803e-43e2-83d0-1a18fd6d1ff6" />
 
 ## 🚀 Funcionalidades
-- Preenchimento dinâmico de checklist em campo.
-- Armazenamento local dos dados para evitar perdas sem internet (`LocalStorage`).
-- Geração automática de relatório em PDF.
+- **Cadastro dinâmico em campo:** Adição flexível de funções, atividades, riscos identificados, EPIs/EPCs e veículos inspecionados.
+- **Salvamento automático (`LocalStorage`):** Mantém os dados salvos no navegador para evitar perda de informações durante vistorias em locais sem internet.
+- **Assinatura digital na tela:** Coleta de assinatura diretamente pelo dispositivo móvel ou computador ao finalizar a inspeção.
+- **Geração de relatório:** Formatação limpa dos dados coletados para documentação e envio.
 
 ## 🛠️ Tecnologias Utilizadas
-- HTML5 & CSS3
-- JavaScript (ES6+)
-- [Biblioteca usada, ex: jsPDF]
+- **HTML5:** Estruturação semântica do formulário.
+- **CSS3:** Estilização responsiva adaptada para uso em celulares e tablets durante vistorias.
+- **JavaScript (ES6+):** Lógica de cadastro dinâmico, manipulação do DOM e captura de assinatura (Canvas API).
+- **LocalStorage:** Persistência local dos dados preenchidos.
 
 ## 💻 Como rodar localmente
 1. Clone este repositório:
    ```bash
    git clone https://github.com
    ```
-2. Abra a pasta do projeto e dê um duplo clique no arquivo `index.html` (ou use a extensão *Live Server* no VS Code).
+2. Acesse a pasta do projeto e abra o arquivo `index.html` diretamente no navegador (ou utilize a extensão *Live Server* no VS Code).
